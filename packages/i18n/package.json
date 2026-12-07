@@ -1,0 +1,56 @@
+{
+  "name": "@hirely/i18n",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./core": {
+      "types": "./src/core/index.ts",
+      "default": "./src/core/index.ts"
+    },
+    "./core/*": {
+      "types": "./src/core/*.ts",
+      "default": "./src/core/*.ts"
+    },
+    "./next": {
+      "types": "./src/next/index.ts",
+      "default": "./src/next/index.ts"
+    },
+    "./next/*": {
+      "types": "./src/next/*.ts",
+      "default": "./src/next/*.ts"
+    },
+    "./native": {
+      "types": "./src/native/index.ts",
+      "default": "./src/native/index.ts"
+    },
+    "./native/*": {
+      "types": "./src/native/*.ts",
+      "default": "./src/native/*.ts"
+    },
+    "./server": {
+      "types": "./src/server/index.ts",
+      "default": "./src/server/index.ts"
+    },
+    "./server/*": {
+      "types": "./src/server/*.ts",
+      "default": "./src/server/*.ts"
+    },
+    "./messages/*": {
+      "types": "./messages/*",
+      "default": "./messages/*"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@hirely/config": "workspace:*",
+    "typescript": "^7.0.2"
+  }
+}

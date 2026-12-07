@@ -1,0 +1,12 @@
+{
+  "appName": "Hirely",
+  "actions": {
+    "continue": "Continue",
+    "cancel": "Cancel",
+    "save": "Save",
+    "submit": "Submit"
+  },
+  "status": {
+    "loading": "Loading…"
+  }
+}

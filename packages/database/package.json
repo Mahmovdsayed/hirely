@@ -1,0 +1,21 @@
+{
+  "name": "@hirely/database",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
+    "drizzle-orm": "^1.0.0-rc.5-ab785fc"
+  },
+  "devDependencies": {
+    "@hirely/config": "workspace:*",
+    "typescript": "^7.0.2",
+    "drizzle-kit": "^1.0.0-rc.5-ab785fc"
+  }
+}

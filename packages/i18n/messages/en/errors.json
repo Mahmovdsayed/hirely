@@ -1,0 +1,6 @@
+{
+  "notFound": "The page could not be found.",
+  "server": "Something went wrong. Please try again.",
+  "validationRequired": "This field is required.",
+  "network": "Check your connection and try again."
+}

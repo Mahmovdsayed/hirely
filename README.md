@@ -1,159 +1,41 @@
-# Turborepo starter
+# Hirely
 
-This Turborepo starter is maintained by the Turborepo core team.
+[Hirely](https://hirely.cc/) is an AI-powered career and portfolio platform for freelancers and clients. It brings professional profiles, portfolios, job discovery, AI career tools, and hiring workflows into one product. Hirely is currently under development.
 
-## Using this example
+## Product overview
 
-Run the following command:
+### For freelancers
 
-```sh
-npx create-turbo@latest
-```
+Hirely provides a structured professional profile for experience, skills, education, projects, credentials, services, and testimonials. Public projects can be imported from GitHub and organized into a portfolio. AI tools assist with professional biographies, ATS-oriented CVs, job-specific CV tailoring, career guidance, skill analysis, and professional headshots. A conversational assistant can draft profile updates for review before they are synced.
 
-## What's inside?
+### For clients
 
-This Turborepo includes the following packages/apps:
+Hirely supports browsing and filtering professional profiles, reviewing portfolios and skills, comparing candidates, and contacting freelancers through the platform. Its product overview describes semantic discovery that matches candidates by profile context as well as keywords, along with secure messaging and contract workflows.
 
-### Apps and Packages
+### AI and integrations
 
-- `docs`: a [Next.js](https://nextjs.org/) app
-- `web`: another [Next.js](https://nextjs.org/) app
-- `@repo/ui`: a stub React component library shared by both `web` and `docs` applications
-- `@repo/eslint-config`: `eslint` configurations (includes `@next/eslint-plugin-next` and `eslint-config-prettier`)
-- `@repo/typescript-config`: `tsconfig.json`s used throughout the monorepo
+The product site describes AI-assisted profile and CV generation, semantic talent discovery, career intelligence, GitHub project import, and Spotify listening status on public profiles. Job discovery includes both indexed opportunities and live search. An official TypeScript SDK is presented for retrieving public portfolio content in external websites and applications.
 
-Each package/app is 100% [TypeScript](https://www.typescriptlang.org/).
+### Privacy and security
 
-### Utilities
+The product overview describes account-scoped, read-only public portfolio API keys, data export and deletion controls, encrypted messaging, and limits on using private documents for external model training. These are product claims from the [Hirely website](https://hirely.cc/) and are not implemented by this infrastructure-only checkout.
 
-This Turborepo has some additional tools already setup for you:
+## Repository status
 
-- [TypeScript](https://www.typescriptlang.org/) for static type checking
-- [ESLint](https://eslint.org/) for code linting
-- [Prettier](https://prettier.io) for code formatting
+This repository is Hirely’s Bun and Turborepo workspace foundation. It does not currently contain the product applications or implement the features described above.
 
-### Build
+The reserved, empty application directories are `apps/web`, `apps/app`, `apps/auth`, `apps/docs`, `apps/developers`, `apps/api`, and `apps/mobile`.
 
-To build all apps and packages, run the following command:
+The shared package boundaries are `ui`, `native-ui`, `types`, `validations`, `api-client`, `auth`, `database`, `i18n`, `ai`, `email`, `security`, `storage`, `redis`, `queue`, `payments`, and `config`. Several remain starter shells. The i18n package includes the shared locale and formatting API, framework adapters, and English and Arabic example dictionaries; details are in [packages/i18n/README.md](packages/i18n/README.md).
 
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
+## License and usage
 
-```sh
-cd my-turborepo
-turbo build
-```
+Hirely-owned code and materials in this repository are proprietary and all rights are reserved. Public visibility does not grant permission to reuse, modify, redistribute, or commercially exploit them. Third-party dependencies and materials remain under their own licenses. See [LICENSE](LICENSE).
 
-Without global `turbo`, use your package manager:
+A notice describes the intended terms; it cannot technically prevent people from viewing or forking a public repository. Repository access must be restricted in the hosting platform to limit who can access the source.
 
-```sh
-cd my-turborepo
-npx turbo build
-bun exec turbo build
-bun exec turbo build
-```
+## Workspace conventions
 
-You can build a specific package by using a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
+Workspace packages live under `packages/` and use scoped names such as `@hirely/example`. TypeScript projects extend `@hirely/config/tsconfig/base.json`. Workspace dependencies use `workspace:*` and are linked by `bun install`.
 
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
-
-```sh
-turbo build --filter=docs
-```
-
-Without global `turbo`:
-
-```sh
-npx turbo build --filter=docs
-bun exec turbo build --filter=docs
-bun exec turbo build --filter=docs
-```
-
-### Develop
-
-To develop all apps and packages, run the following command:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
-
-```sh
-cd my-turborepo
-turbo dev
-```
-
-Without global `turbo`, use your package manager:
-
-```sh
-cd my-turborepo
-npx turbo dev
-bun exec turbo dev
-bun exec turbo dev
-```
-
-You can develop a specific package by using a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
-
-```sh
-turbo dev --filter=web
-```
-
-Without global `turbo`:
-
-```sh
-npx turbo dev --filter=web
-bun exec turbo dev --filter=web
-bun exec turbo dev --filter=web
-```
-
-### Remote Caching
-
-> [!TIP]
-> Vercel Remote Cache is free for all plans. Get started today at [vercel.com](https://vercel.com/signup?utm_source=remote-cache-sdk&utm_campaign=free_remote_cache).
-
-Turborepo can use a technique known as [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching) to share cache artifacts across machines, enabling you to share build caches with your team and CI/CD pipelines.
-
-By default, Turborepo will cache locally. To enable Remote Caching you will need an account with Vercel. If you don't have an account you can [create one](https://vercel.com/signup?utm_source=turborepo-examples), then enter the following commands:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
-
-```sh
-cd my-turborepo
-turbo login
-```
-
-Without global `turbo`, use your package manager:
-
-```sh
-cd my-turborepo
-npx turbo login
-bun exec turbo login
-bun exec turbo login
-```
-
-This will authenticate the Turborepo CLI with your [Vercel account](https://vercel.com/docs/concepts/personal-accounts/overview).
-
-Next, you can link your Turborepo to your Remote Cache by running the following command from the root of your Turborepo:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
-
-```sh
-turbo link
-```
-
-Without global `turbo`:
-
-```sh
-npx turbo link
-bun exec turbo link
-bun exec turbo link
-```
-
-## Useful Links
-
-Learn more about the power of Turborepo:
-
-- [Tasks](https://turborepo.dev/docs/crafting-your-repository/running-tasks)
-- [Caching](https://turborepo.dev/docs/crafting-your-repository/caching)
-- [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching)
-- [Filtering](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters)
-- [Configuration Options](https://turborepo.dev/docs/reference/configuration)
-- [CLI Usage](https://turborepo.dev/docs/reference/command-line-reference)
+A workspace is registered when its directory contains a `package.json`. App-specific framework dependencies and configuration belong in the relevant `apps/` workspace; shared packages do not install framework dependencies solely for future integrations.

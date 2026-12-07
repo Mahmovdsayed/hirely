@@ -1,16 +1,19 @@
 {
   "name": "hirely",
   "private": true,
+  "packageManager": "bun@1.4.2",
   "scripts": {
     "build": "turbo run build",
     "dev": "turbo run dev",
     "lint": "turbo run lint",
-    "format": "prettier --write \"**/*.{ts,tsx,md}\"",
-    "check-types": "turbo run check-types"
+    "typecheck": "turbo run typecheck",
+    "check-types": "turbo run typecheck",
+    "format": "prettier --write \"**/*.{ts,tsx,md}\""
   },
   "devDependencies": {
+    "@hirely/config": "workspace:*",
     "prettier": "3.9.6",
-    "turbo": "^2.11.14",
+    "turbo": "^2.11.13",
     "typescript": "7.0.2"
   },
   "engines": {

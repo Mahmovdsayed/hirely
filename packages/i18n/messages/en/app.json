@@ -1,0 +1,8 @@
+{
+  "navigation": {
+    "home": "Home",
+    "profile": "Profile",
+    "settings": "Settings"
+  },
+  "emptyState": "Nothing here yet."
+}

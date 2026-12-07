@@ -1,0 +1,9 @@
+{
+  "hero": {
+    "title": "Find your next opportunity",
+    "description": "Explore roles and take the next step in your career."
+  },
+  "search": {
+    "placeholder": "Job title or keyword"
+  }
+}

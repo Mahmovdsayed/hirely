@@ -1,0 +1,6 @@
+{
+  "welcome": {
+    "subject": "Welcome to Hirely",
+    "body": "Hello {name}, welcome to Hirely."
+  }
+}

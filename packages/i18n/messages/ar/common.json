@@ -1,0 +1,12 @@
+{
+  "appName": "هايرلي",
+  "actions": {
+    "continue": "متابعة",
+    "cancel": "إلغاء",
+    "save": "حفظ",
+    "submit": "إرسال"
+  },
+  "status": {
+    "loading": "جارٍ التحميل…"
+  }
+}
