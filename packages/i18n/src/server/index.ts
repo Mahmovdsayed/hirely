@@ -1,3 +1,5 @@
 export { resolveRequestLocale } from "./locale-resolver"
+export { DEFAULT_LANG, resolveServerLocale, SUPPORTED_LANGS, type Lang } from "./locale-resolver"
 export { createTranslator } from "./translator"
 export type { TranslationDictionary, TranslationValues } from "./translator"
+export { createHirelyTranslator, type TranslationKey } from "./hirely-translator"

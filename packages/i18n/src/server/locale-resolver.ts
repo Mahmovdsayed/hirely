@@ -1,6 +1,10 @@
 import { defaultLocale } from "../core/config"
 import { isValidLocale, resolveLocale } from "../core/locale-utils"
-import type { Locale } from "../core/locales"
+import { locales, type Locale } from "../core/locales"
+
+export const SUPPORTED_LANGS = locales
+export const DEFAULT_LANG: Locale = defaultLocale
+export type Lang = Locale
 
 interface LanguagePreference {
   value: string
@@ -35,4 +39,19 @@ export function resolveRequestLocale(requestedLocale?: string | null, acceptLang
   }
 
   return defaultLocale
+}
+
+function isSupportedLanguageTag(value?: string | null): boolean {
+  if (!value) return false
+  const language = value.trim().replaceAll("_", "-").split("-")[0]?.toLowerCase()
+  return isValidLocale(language)
+}
+
+export function resolveServerLocale(
+  queryLanguage?: string | null,
+  languageHeader?: string | null,
+  acceptLanguage?: string | null,
+): Locale {
+  const explicitLanguage = [queryLanguage, languageHeader].find(isSupportedLanguageTag)
+  return resolveRequestLocale(explicitLanguage, acceptLanguage)
 }

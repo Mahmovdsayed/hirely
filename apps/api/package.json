@@ -1,0 +1,25 @@
+{
+  "name": "api",
+  "version": "1.0.50",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun run --watch src/index.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@hirely/auth": "workspace:*",
+    "@hirely/database": "workspace:*",
+    "@hirely/email": "workspace:*",
+    "@hirely/env": "workspace:*",
+    "@hirely/i18n": "workspace:*",
+    "@hirely/redis": "workspace:*",
+    "@hirely/types": "workspace:*",
+    "@hirely/validations": "workspace:*",
+    "elysia": "^2.0.0-beta.32"
+  },
+  "devDependencies": {
+    "bun-types": "latest"
+  },
+  "module": "src/index.js"
+}

@@ -4,12 +4,18 @@
   "private": true,
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./types": "./src/types.ts",
+    "./auth/*": "./src/auth/*.ts",
+    "./common/*": "./src/common/*.ts",
+    "./errors": "./src/errors/index.ts",
+    "./errors/*": "./src/errors/*.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@hirely/i18n": "workspace:*",
     "@hirely/types": "workspace:*",
     "zod": "^4.6.5"
   },

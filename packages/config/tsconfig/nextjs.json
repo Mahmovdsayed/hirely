@@ -5,6 +5,7 @@
   "compilerOptions": {
     "plugins": [{ "name": "next" }],
     "module": "ESNext",
+    "types": ["bun"],
     "moduleResolution": "Bundler",
     "allowJs": true,
     "jsx": "react-jsx",

@@ -6,6 +6,7 @@
     "lib": ["ESNext", "DOM", "DOM.Iterable"],
     "module": "ESNext",
     "moduleResolution": "Bundler",
+    "types": ["bun"],
     "moduleDetection": "force",
     "jsx": "react-jsx",
     "strict": true,

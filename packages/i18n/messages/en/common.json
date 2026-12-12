@@ -8,5 +8,7 @@
   },
   "status": {
     "loading": "Loading…"
-  }
+  },
+  "rateLimitExceeded": "Too many requests. Please try again later.",
+  "validationFailed": "The submitted data is invalid."
 }

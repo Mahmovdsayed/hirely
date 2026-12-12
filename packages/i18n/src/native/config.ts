@@ -16,7 +16,6 @@ export interface NativeI18nOptions {
   resources?: Readonly<Record<string, unknown>>
 }
 
-/** Returns i18next-compatible options without importing or initializing i18next. */
 export function configureNativeI18n(options: NativeI18nOptions = {}): NativeI18nConfig {
   const config: NativeI18nConfig = {
     lng: resolveLocale(options.locale),
