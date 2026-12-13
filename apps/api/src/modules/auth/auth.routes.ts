@@ -9,11 +9,12 @@ export const authRoutes = new Elysia({ name: "hirely-auth-routes" })
   .use(
     authRateLimiter({
       shouldLimit: (request) => new URL(request.url).pathname.startsWith(`${authBasePath}/`),
-    }),
+    })
   )
   .use(
     loginRateLimiter({
       shouldLimit: (request) => request.method === "POST" && new URL(request.url).pathname === `${authBasePath}/sign-in/email`,
-    }),
+    })
   )
-  .mount(`${authBasePath}/*`, auth.handler)
+  .all(authBasePath, { parse: "none" }, ({ request }) => auth.handler(request))
+  .all(`${authBasePath}/*`, { parse: "none" }, ({ request }) => auth.handler(request))

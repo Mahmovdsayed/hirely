@@ -8,6 +8,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@elysiajs/cors": "^1.4.3",
     "@hirely/auth": "workspace:*",
     "@hirely/database": "workspace:*",
     "@hirely/email": "workspace:*",

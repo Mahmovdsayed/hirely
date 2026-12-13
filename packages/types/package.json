@@ -7,10 +7,15 @@
     ".": "./src/index.ts",
     "./common/*": "./src/common/*.ts",
     "./cache/*": "./src/cache/*.ts",
-    "./rate-limit/*": "./src/rate-limit/*.ts"
+    "./rate-limit/*": "./src/rate-limit/*.ts",
+    "./auth": "./src/auth/index.ts",
+    "./auth/*": "./src/auth/*.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@hirely/i18n": "workspace:*"
   },
   "devDependencies": {
     "@hirely/config": "workspace:*",

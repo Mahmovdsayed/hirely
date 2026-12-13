@@ -13,9 +13,13 @@
   },
   "dependencies": {
     "@better-auth/drizzle-adapter": "^1.7.30",
+    "@better-auth/i18n": "^1.7.30",
+    "@better-auth/passkey": "^1.7.30",
+    "@better-auth/redis-storage": "^1.7.30",
     "@hirely/database": "workspace:*",
-    "@hirely/env": "workspace:*",
     "@hirely/email": "workspace:*",
+    "@hirely/env": "workspace:*",
+    "@hirely/redis": "workspace:*",
     "better-auth": "^1.7.30"
   },
   "devDependencies": {

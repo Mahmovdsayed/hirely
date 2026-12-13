@@ -7,6 +7,9 @@ import { Elysia, type Context } from "elysia"
 import {
   ADMIN_RATE_LIMIT_MAX,
   ADMIN_RATE_LIMIT_WINDOW_MS,
+  AUTO_BAN_DURATION_MS,
+  AUTO_BAN_TRACKING_WINDOW_MS,
+  AUTO_BAN_VIOLATIONS,
   AUTH_RATE_LIMIT_MAX,
   AUTH_RATE_LIMIT_WINDOW_MS,
   GLOBAL_RATE_LIMIT_MAX,
@@ -24,10 +27,12 @@ type RateLimitContext = Pick<Context, "request" | "server"> & {
 type ApiRateLimitOptions = RateLimitOptions & {
   keyGenerator?: (context: RateLimitContext) => string | Promise<string>
   maxGenerator?: (context: RateLimitContext) => number | Promise<number>
+  autoBanOnExcess?: boolean
 }
 
 interface RequestLimitState {
   key: string
+  member: string
 }
 
 interface LoginLimitState {
@@ -39,23 +44,32 @@ const requestStates = new WeakMap<Request, RequestLimitState>()
 const loginRequestStates = new WeakMap<Request, LoginLimitState>()
 
 const incrementCounterScript = `
-local count = redis.call('INCR', KEYS[1])
-local ttl = redis.call('PTTL', KEYS[1])
-if ttl < 0 then
-  redis.call('PEXPIRE', KEYS[1], ARGV[1])
-  ttl = tonumber(ARGV[1])
+local now = tonumber(ARGV[1])
+local window = tonumber(ARGV[2])
+local limit = tonumber(ARGV[3])
+local member = ARGV[4]
+redis.call('ZREMRANGEBYSCORE', KEYS[1], '-inf', now - window)
+local count = redis.call('ZCARD', KEYS[1])
+if count >= limit then
+  local oldest = redis.call('ZRANGE', KEYS[1], 0, 0, 'WITHSCORES')
+  local ttl = math.max(1, tonumber(oldest[2]) + window - now)
+  return { count, ttl, 0 }
 end
-return { count, ttl }
+redis.call('ZADD', KEYS[1], now, member)
+redis.call('PEXPIRE', KEYS[1], window)
+return { count + 1, window, 1 }
 `
 
 const decrementCounterScript = `
-local current = tonumber(redis.call('GET', KEYS[1]))
-if not current then return 0 end
-if current <= 1 then
-  redis.call('DEL', KEYS[1])
-  return 0
-end
-return redis.call('DECR', KEYS[1])
+redis.call('ZREM', KEYS[1], ARGV[1])
+if redis.call('ZCARD', KEYS[1]) == 0 then redis.call('DEL', KEYS[1]) end
+return 1
+`
+
+const registerViolationScript = `
+local count = redis.call('INCR', KEYS[1])
+if count == 1 then redis.call('PEXPIRE', KEYS[1], ARGV[1]) end
+return count
 `
 
 export function extractIp(context: Pick<RateLimitContext, "request" | "server">, trustProxyHeaders = false): string {
@@ -153,6 +167,7 @@ export function rateLimiter(options: ApiRateLimitOptions) {
     shouldLimit,
     keyGenerator,
     maxGenerator,
+    autoBanOnExcess = false,
   } = options
 
   if (!isValidLimit(windowMs) || !isValidLimit(max)) {
@@ -177,12 +192,23 @@ export function rateLimiter(options: ApiRateLimitOptions) {
         const limit = maxGenerator ? await maxGenerator(context) : max
         if (!identifier || !isValidLimit(limit)) throw new Error("Rate limit key and max must be valid")
 
-        const key = `${RATE_LIMIT_NAMESPACE}${identifier}`
-        const result = (await redis.eval(incrementCounterScript, 1, key, windowMs)) as [number | string, number | string]
+        const key = `${RATE_LIMIT_NAMESPACE}sliding:${identifier}`
+        const member = crypto.randomUUID()
+        const result = (await redis.eval(incrementCounterScript, 1, key, Date.now(), windowMs, limit, member)) as [number | string, number | string, number | string]
         const count = Number(result[0])
         const ttlMs = Math.max(1, Number(result[1]))
 
-        if (count > limit) {
+        if (Number(result[2]) === 0) {
+          if (autoBanOnExcess && redis && redis.status === "ready") {
+            const ipAddress = extractIp(context, trustProxyHeaders)
+            if (ipAddress !== "unknown") {
+              const violations = Number(await redis.eval(registerViolationScript, 1, `hirely:rate-abuse:${ipAddress}`, AUTO_BAN_TRACKING_WINDOW_MS))
+              if (violations === AUTO_BAN_VIOLATIONS) {
+                const { banIp } = await import("./ip-ban")
+                await banIp({ ipAddress, reason: "Repeated rate-limit violations", durationMs: AUTO_BAN_DURATION_MS })
+              }
+            }
+          }
           return createRateLimitResponse(context, {
             max: limit,
             ttlMs,
@@ -201,7 +227,7 @@ export function rateLimiter(options: ApiRateLimitOptions) {
           legacyHeaders,
         })
 
-        if (skipSuccessfulRequests || skipFailedRequests) requestStates.set(request, { key })
+        if (skipSuccessfulRequests || skipFailedRequests) requestStates.set(request, { key, member })
       } catch (error) {
         console.error("Rate limiter Redis error; continuing without rate limit", error)
       }
@@ -218,7 +244,7 @@ export function rateLimiter(options: ApiRateLimitOptions) {
       if (!shouldDecrement || !redis || redis.status !== "ready") return
 
       try {
-        await redis.eval(decrementCounterScript, 1, state.key)
+        await redis.eval(decrementCounterScript, 1, state.key, state.member)
       } catch (error) {
         console.error("Rate limiter counter adjustment failed", error)
       }
@@ -230,6 +256,7 @@ export function globalRateLimiter(options: Partial<ApiRateLimitOptions> = {}) {
     windowMs: GLOBAL_RATE_LIMIT_WINDOW_MS,
     max: GLOBAL_RATE_LIMIT_MAX,
     standardHeaders: true,
+    autoBanOnExcess: true,
     keyGenerator: (context) => `global:${extractIp(context, options.trustProxyHeaders ?? env.TRUST_PROXY)}`,
     ...options,
   })
@@ -322,7 +349,7 @@ export async function resetRateLimit(identifier: string): Promise<void> {
   if (!redis || redis.status !== "ready") return
 
   try {
-    await redis.del(`${RATE_LIMIT_NAMESPACE}${identifier}`)
+    await redis.del(`${RATE_LIMIT_NAMESPACE}sliding:${identifier}`)
   } catch (error) {
     console.error("Rate limit reset failed", { identifier, error })
   }

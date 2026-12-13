@@ -1,5 +1,7 @@
 import Redis from "ioredis"
 import { env } from "@hirely/env"
+import type RedisClient from "ioredis"
+export { RedisClient }
 
 const redisUrl = env.REDIS_URL
 const nodeEnv = env.NODE_ENV

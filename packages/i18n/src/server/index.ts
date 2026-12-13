@@ -3,3 +3,4 @@ export { DEFAULT_LANG, resolveServerLocale, SUPPORTED_LANGS, type Lang } from ".
 export { createTranslator } from "./translator"
 export type { TranslationDictionary, TranslationValues } from "./translator"
 export { createHirelyTranslator, type TranslationKey } from "./hirely-translator"
+export type { FormatterHelpers, I18nContext, NestedKeyOf, SupportedLocale, TextDirection, TranslateFunction, TranslateParams, TranslationSchema } from "./types"

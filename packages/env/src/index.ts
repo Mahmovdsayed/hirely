@@ -21,8 +21,10 @@ const envSchema = z.object({
   REDIS_URL: optionalUrl,
   BETTER_AUTH_URL: z.url().default("http://localhost:3000"),
   BETTER_AUTH_SECRET: optionalSecret,
+  TURNSTILE_SECRET_KEY: optionalSecret,
   TRUST_PROXY: z.stringbool().default(false),
   LOAD_TEST_BYPASS_KEY: optionalString,
+  BETTER_AUTH_COOKIE_DOMAIN: z.string().default("localhost"),
 })
 
 const runtime = globalThis as typeof globalThis & {

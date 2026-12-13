@@ -1,4 +1,5 @@
 export const RATE_LIMIT_NAMESPACE = "hirely:rate-limit:"
+export const IP_BAN_NAMESPACE = "hirely:ip-ban:"
 export const GLOBAL_RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000
 export const GLOBAL_RATE_LIMIT_MAX = 300
 export const AUTH_RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000
@@ -8,3 +9,6 @@ export const MESSAGE_RATE_LIMIT_MAX = 5
 export const STRICT_RATE_LIMIT_MAX = 5
 export const ADMIN_RATE_LIMIT_WINDOW_MS = 60 * 60 * 1000
 export const ADMIN_RATE_LIMIT_MAX = 100
+export const AUTO_BAN_VIOLATIONS = 20
+export const AUTO_BAN_TRACKING_WINDOW_MS = 60 * 1000
+export const AUTO_BAN_DURATION_MS = 15 * 60 * 1000
