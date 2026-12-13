@@ -16,5 +16,5 @@ export const authRoutes = new Elysia({ name: "hirely-auth-routes" })
       shouldLimit: (request) => request.method === "POST" && new URL(request.url).pathname === `${authBasePath}/sign-in/email`,
     })
   )
-  .all(authBasePath, { parse: "none" }, ({ request }) => auth.handler(request))
-  .all(`${authBasePath}/*`, { parse: "none" }, ({ request }) => auth.handler(request))
+  .all("/api/auth", { parse: "none" }, ({ request }) => auth.handler(request))
+  .all("/api/auth/*", { parse: "none" }, ({ request }) => auth.handler(request))

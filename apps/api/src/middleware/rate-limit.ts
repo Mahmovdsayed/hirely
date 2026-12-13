@@ -7,9 +7,6 @@ import { Elysia, type Context } from "elysia"
 import {
   ADMIN_RATE_LIMIT_MAX,
   ADMIN_RATE_LIMIT_WINDOW_MS,
-  AUTO_BAN_DURATION_MS,
-  AUTO_BAN_TRACKING_WINDOW_MS,
-  AUTO_BAN_VIOLATIONS,
   AUTH_RATE_LIMIT_MAX,
   AUTH_RATE_LIMIT_WINDOW_MS,
   GLOBAL_RATE_LIMIT_MAX,
@@ -27,7 +24,6 @@ type RateLimitContext = Pick<Context, "request" | "server"> & {
 type ApiRateLimitOptions = RateLimitOptions & {
   keyGenerator?: (context: RateLimitContext) => string | Promise<string>
   maxGenerator?: (context: RateLimitContext) => number | Promise<number>
-  autoBanOnExcess?: boolean
 }
 
 interface RequestLimitState {
@@ -64,12 +60,6 @@ const decrementCounterScript = `
 redis.call('ZREM', KEYS[1], ARGV[1])
 if redis.call('ZCARD', KEYS[1]) == 0 then redis.call('DEL', KEYS[1]) end
 return 1
-`
-
-const registerViolationScript = `
-local count = redis.call('INCR', KEYS[1])
-if count == 1 then redis.call('PEXPIRE', KEYS[1], ARGV[1]) end
-return count
 `
 
 export function extractIp(context: Pick<RateLimitContext, "request" | "server">, trustProxyHeaders = false): string {
@@ -167,7 +157,6 @@ export function rateLimiter(options: ApiRateLimitOptions) {
     shouldLimit,
     keyGenerator,
     maxGenerator,
-    autoBanOnExcess = false,
   } = options
 
   if (!isValidLimit(windowMs) || !isValidLimit(max)) {
@@ -199,16 +188,6 @@ export function rateLimiter(options: ApiRateLimitOptions) {
         const ttlMs = Math.max(1, Number(result[1]))
 
         if (Number(result[2]) === 0) {
-          if (autoBanOnExcess && redis && redis.status === "ready") {
-            const ipAddress = extractIp(context, trustProxyHeaders)
-            if (ipAddress !== "unknown") {
-              const violations = Number(await redis.eval(registerViolationScript, 1, `hirely:rate-abuse:${ipAddress}`, AUTO_BAN_TRACKING_WINDOW_MS))
-              if (violations === AUTO_BAN_VIOLATIONS) {
-                const { banIp } = await import("./ip-ban")
-                await banIp({ ipAddress, reason: "Repeated rate-limit violations", durationMs: AUTO_BAN_DURATION_MS })
-              }
-            }
-          }
           return createRateLimitResponse(context, {
             max: limit,
             ttlMs,
@@ -256,7 +235,6 @@ export function globalRateLimiter(options: Partial<ApiRateLimitOptions> = {}) {
     windowMs: GLOBAL_RATE_LIMIT_WINDOW_MS,
     max: GLOBAL_RATE_LIMIT_MAX,
     standardHeaders: true,
-    autoBanOnExcess: true,
     keyGenerator: (context) => `global:${extractIp(context, options.trustProxyHeaders ?? env.TRUST_PROXY)}`,
     ...options,
   })

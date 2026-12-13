@@ -1,6 +1,5 @@
 import { drizzle } from "drizzle-orm/neon-http"
 import { defineRelations } from "drizzle-orm/relations"
-import { and, eq, gt, isNull, or } from "drizzle-orm"
 import { requireEnv } from "@hirely/env"
 import * as schema from "./schema/index"
 
@@ -59,30 +58,3 @@ export const db = drizzle(databaseUrl, { relations })
 export type Database = typeof db
 export { schema }
 
-export async function upsertIpBan(ban: typeof schema.ipBans.$inferInsert): Promise<void> {
-  await db
-    .insert(schema.ipBans)
-    .values(ban)
-    .onConflictDoUpdate({
-      target: schema.ipBans.ipAddress,
-      set: {
-        reason: ban.reason ?? null,
-        expiresAt: ban.expiresAt ?? null,
-        bannedBy: ban.bannedBy ?? null,
-        bannedAt: new Date(),
-      },
-    })
-}
-
-export async function findActiveIpBan(ipAddress: string): Promise<typeof schema.ipBans.$inferSelect | null> {
-  const [ban] = await db
-    .select()
-    .from(schema.ipBans)
-    .where(and(eq(schema.ipBans.ipAddress, ipAddress), or(isNull(schema.ipBans.expiresAt), gt(schema.ipBans.expiresAt, new Date()))))
-    .limit(1)
-  return ban ?? null
-}
-
-export async function deleteIpBan(ipAddress: string): Promise<void> {
-  await db.delete(schema.ipBans).where(eq(schema.ipBans.ipAddress, ipAddress))
-}
