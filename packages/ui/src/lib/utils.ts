@@ -1,3 +1,1 @@
-export function cn(...inputs: unknown[]) {
-  return inputs.filter(Boolean).join(" ")
-}
+export { cn, type ClassValue } from "cnfast";
