@@ -4,7 +4,9 @@
   "private": true,
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    "./services/email.service": "./src/services/email.service.ts",
+    "./services/better-auth-email.service": "./src/services/better-auth-email.service.ts",
+    "./templates/better-auth": "./src/templates/better-auth.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit"
@@ -12,5 +14,11 @@
   "devDependencies": {
     "@hirely/config": "workspace:*",
     "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "@hirely/env": "workspace:*",
+    "@hirely/i18n": "workspace:*",
+    "@hirely/types": "workspace:*",
+    "nodemailer": "^10.6.7"
   }
 }

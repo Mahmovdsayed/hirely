@@ -4,6 +4,7 @@ import { resolveServerLocale } from "@hirely/i18n/server/locale-resolver"
 import redis from "@hirely/redis"
 import type { RateLimitOptions } from "@hirely/types/rate-limit/options"
 import { Elysia, type Context } from "elysia"
+import { apiResponse } from "../utils/response"
 import {
   ADMIN_RATE_LIMIT_MAX,
   ADMIN_RATE_LIMIT_WINDOW_MS,
@@ -133,10 +134,15 @@ function createRateLimitResponse(
     retryAfter,
   })
 
-  return new Response(JSON.stringify({ success: false, message, retryAfter }), {
-    status: values.statusCode,
-    headers,
-  })
+  return apiResponse.send(
+    false,
+    message,
+    { retryAfter },
+    {
+      status: values.statusCode,
+      headers,
+    }
+  )
 }
 
 function isValidLimit(value: number): boolean {

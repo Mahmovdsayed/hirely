@@ -1,7 +1,7 @@
 import { drizzleAdapter } from "@better-auth/drizzle-adapter"
 import { db, schema } from "@hirely/database"
 import { generateId } from "@hirely/database/id"
-import { sendEmail } from "@hirely/email"
+import { authEmailQueue } from "@hirely/queue/email/auth-email-queue.service"
 import { env, requireEnv } from "@hirely/env"
 import { betterAuth } from "better-auth"
 import { passkey } from "@better-auth/passkey"
@@ -29,18 +29,16 @@ export const auth = betterAuth({
     sendOnEmailChange: true,
     autoSignInAfterVerification: true,
     sendVerificationEmail: async ({ user: authUser, url }) => {
-      await sendEmail({
-        to: authUser.email,
-        subject: "Verify your Hirely email",
-        text: `Verify your email using this link: ${url}`,
-      })
+      await authEmailQueue.send({ kind: "verification", to: authUser.email, url })
     },
-    async afterEmailVerification(user, request) {
-      await sendEmail({
-        to: user.email,
-        subject: "Your Hirely email has been verified",
-        text: `Your email has been successfully verified. You can now log in to your account.`,
-      })
+    async afterEmailVerification(user) {
+      const results = await Promise.allSettled([
+        authEmailQueue.send({ kind: "verified", to: user.email, url: env.BETTER_AUTH_URL }),
+        authEmailQueue.send({ kind: "welcome", to: user.email, url: env.BETTER_AUTH_URL }),
+      ])
+      for (const result of results) {
+        if (result.status === "rejected") console.error("Failed to send Better Auth email:", result.reason)
+      }
     },
   },
 
@@ -60,42 +58,10 @@ export const auth = betterAuth({
     enabled: true,
     requireEmailVerification: true,
     sendResetPassword: async ({ user: authUser, url }) => {
-      await sendEmail({
-        to: authUser.email,
-        subject: "Reset your Hirely password",
-        text: `Reset your password using this link: ${url}`,
-      })
+      await authEmailQueue.send({ kind: "password-reset", to: authUser.email, url })
     },
-    onExistingUserSignUp: async ({ user }, request) => {
-      console.log(`Existing user ${user.email} attempted to sign up again.`)
-    },
-  },
-  socialProviders: {
-    google: {
-      clientId: "",
-      clientSecret: "",
-      enabled: true,
-    },
-    github: {
-      clientId: "",
-      clientSecret: "",
-      enabled: true,
-    },
-    discord: {
-      clientId: "",
-      clientSecret: "",
-      enabled: true,
-    },
-    facebook: {
-      clientId: "",
-      clientSecret: "",
-      enabled: true,
-    },
-    twitter: {
-      clientId: "",
-      clientSecret: "",
-      enabled: true,
-    },
+    revokeSessionsOnPasswordReset: true,
+    resetPasswordTokenExpiresIn: 60 * 60, // 1 hour
   },
   session: {
     expiresIn: 60 * 60 * 24 * 7, // 7 days
@@ -115,7 +81,7 @@ export const auth = betterAuth({
         type: "string",
         required: false,
         defaultValue: "freelancer",
-        input: true,
+        input: false,
       },
     },
   },
@@ -132,10 +98,10 @@ export const auth = betterAuth({
       ipAddressHeaders: ["x-forwarded-for", "x-real-ip"],
       ipv6Subnet: 56,
     },
-    useSecureCookies: true,
+    useSecureCookies: env.NODE_ENV === "production",
     cookiePrefix: "hirely",
     crossSubDomainCookies: {
-      enabled: true,
+      enabled: Boolean(env.BETTER_AUTH_COOKIE_DOMAIN),
       domain: env.BETTER_AUTH_COOKIE_DOMAIN,
     },
   },

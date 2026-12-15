@@ -25,6 +25,12 @@ const envSchema = z.object({
   TRUST_PROXY: z.stringbool().default(false),
   LOAD_TEST_BYPASS_KEY: optionalString,
   BETTER_AUTH_COOKIE_DOMAIN: z.string().default("localhost"),
+  SMTP_HOST: optionalString,
+  SMTP_PORT: z.coerce.number().int().min(1).max(65_535).optional(),
+  SMTP_SECURE: z.stringbool().default(false),
+  SMTP_USER: optionalString,
+  SMTP_FROM: optionalString,
+  SMTP_PASSWORD: optionalString,
 })
 
 const runtime = globalThis as typeof globalThis & {

@@ -6,6 +6,17 @@ export { RedisClient }
 const redisUrl = env.REDIS_URL
 const nodeEnv = env.NODE_ENV
 
+function getRedisTarget(url: string): string {
+  try {
+    const parsed = new URL(url)
+    return `${parsed.hostname}:${parsed.port || "6379"}`
+  } catch {
+    return "configured URL"
+  }
+}
+
+const redisTarget = redisUrl ? getRedisTarget(redisUrl) : null
+
 const redis: Redis | null = redisUrl
   ? new Redis(redisUrl, {
       lazyConnect: true,
@@ -14,7 +25,7 @@ const redis: Redis | null = redisUrl
       connectTimeout: 5_000,
       retryStrategy(times) {
         if (times > 3) {
-          console.warn("Redis connection failed after 3 retries; continuing without Redis")
+          console.warn("[redis] Connection failed after 3 retries; continuing with Redis disabled")
           return null
         }
 
@@ -24,31 +35,31 @@ const redis: Redis | null = redisUrl
   : null
 
 redis?.on("connect", () => {
-  console.info("Redis: connected to server")
+  console.info(`[redis] Connected to ${redisTarget}`)
 })
 
 redis?.on("ready", () => {
-  console.info("Redis: ready")
+  console.info(`[redis] Ready to accept commands (target=${redisTarget})`)
 })
 
 redis?.on("error", (error: Error) => {
   if (nodeEnv !== "production" || redis.status === "end") {
-    console.warn("Redis connection error:", error.message)
+    console.warn(`[redis] Connection error: ${error.message}`)
   }
 })
 
 redis?.on("end", () => {
-  console.warn("Redis: connection ended; continuing without Redis")
+  console.warn("[redis] Connection closed; continuing with Redis disabled")
 })
 
 if (redis) {
-  console.info("Redis: configured, connecting...")
+  console.info(`[redis] Connecting to ${redisTarget} (env=${nodeEnv}, timeout=5000ms)`)
   void redis.connect().catch((error: unknown) => {
     const message = error instanceof Error ? error.message : String(error)
-    console.warn("Redis: initial connection failed:", message)
+    console.warn(`[redis] Initial connection failed (${message}); continuing with Redis disabled`)
   })
 } else {
-  console.info("Redis: REDIS_URL is not set; running without Redis")
+  console.info("[redis] REDIS_URL is not set; running with Redis disabled")
 }
 
 export { redis }

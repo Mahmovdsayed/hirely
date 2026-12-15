@@ -1,4 +1,6 @@
+import { eq } from "drizzle-orm"
 import { drizzle } from "drizzle-orm/neon-http"
+export { eq }
 import { defineRelations } from "drizzle-orm/relations"
 import { requireEnv } from "@hirely/env"
 import * as schema from "./schema/index"

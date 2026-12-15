@@ -4,7 +4,9 @@
   "private": true,
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    "./email/email-queue": "./src/email/email-queue.ts",
+    "./email/email-worker": "./src/email/email-worker.ts",
+    "./email/auth-email-queue.service": "./src/email/auth-email-queue.service.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit"
@@ -12,5 +14,10 @@
   "devDependencies": {
     "@hirely/config": "workspace:*",
     "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "@hirely/email": "workspace:*",
+    "@hirely/redis": "workspace:*",
+    "@hirely/types": "workspace:*"
   }
 }

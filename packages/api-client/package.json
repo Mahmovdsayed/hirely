@@ -12,7 +12,9 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "hono": "^4.13.22"
+    "@hirely/i18n": "workspace:*",
+    "@hirely/types": "workspace:*",
+    "@hirely/validations": "workspace:*"
   },
   "devDependencies": {
     "@hirely/config": "workspace:*",

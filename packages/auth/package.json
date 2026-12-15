@@ -20,6 +20,7 @@
     "@hirely/email": "workspace:*",
     "@hirely/env": "workspace:*",
     "@hirely/redis": "workspace:*",
+    "@hirely/queue": "workspace:*",
     "better-auth": "^1.7.30"
   },
   "devDependencies": {

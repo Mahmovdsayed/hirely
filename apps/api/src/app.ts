@@ -1,12 +1,16 @@
+import { createHirelyTranslator } from "@hirely/i18n/server/hirely-translator"
+import { resolveServerLocale } from "@hirely/i18n/server/locale-resolver"
 import { env } from "@hirely/env"
-import { Elysia } from "elysia"
+import { Elysia, NotFound, ParseError } from "elysia"
 import { CACHE_TTL } from "./constants/cache"
 import { cacheMiddleware } from "./middleware/cache"
 import { i18nMiddleware } from "./middleware/i18n"
 import { globalRateLimiter } from "./middleware/rate-limit"
 import { authRoutes } from "./modules/auth/auth.routes"
+import { profileRoutes } from "./modules/profile/profile.routes"
 import { getApiRoot, getHealthStatus } from "./modules/health/health.routes"
 import { requestLogger } from "./observability/request-logger"
+import { apiResponse } from "./utils/response"
 import { cors } from "@elysiajs/cors"
 import { BunAdapter } from "elysia/adapter/bun"
 
@@ -24,6 +28,22 @@ export const app = new Elysia({
   .use(requestLogger)
   .use(globalRateLimiter())
   .use(i18nMiddleware)
+  .onError("global", ({ error, request }) => {
+    const url = new URL(request.url)
+    const locale = resolveServerLocale(url.searchParams.get("lang"), request.headers.get("x-lang"), request.headers.get("accept-language"))
+    const translator = createHirelyTranslator(locale)
+
+    if (error instanceof NotFound) {
+      return apiResponse.notFound(translator, "errors.notFound")
+    }
+
+    if (error instanceof ParseError) {
+      return apiResponse.badRequest(translator, "common.validationFailed")
+    }
+
+    console.error("[api] Unhandled request error:", error)
+    return apiResponse.serverError(translator, "errors.server")
+  })
   .use(
     cors({
       origin: ["*"],
@@ -42,3 +62,4 @@ export const app = new Elysia({
   .get("/", getApiRoot)
   .get("/health", getHealthStatus)
   .use(authRoutes)
+  .use(profileRoutes)

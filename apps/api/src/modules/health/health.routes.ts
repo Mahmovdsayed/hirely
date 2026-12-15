@@ -1,23 +1,19 @@
-import { createHirelyTranslator } from "@hirely/i18n/server/hirely-translator"
-import { resolveServerLocale } from "@hirely/i18n/server/locale-resolver"
 import redis from "@hirely/redis"
+import type { PublicContext } from "../../types/context"
+import { apiResponse } from "../../utils/response"
 
-export function getApiRoot({ request }: { request: Request }) {
-  const url = new URL(request.url)
-  const locale = resolveServerLocale(url.searchParams.get("lang"), request.headers.get("x-lang"), request.headers.get("accept-language"))
-
-  return {
-    success: true,
+export function getApiRoot({ lang, t }: PublicContext) {
+  return apiResponse.ok(t, "common.ok", {
     service: "hirely-api",
-    locale,
-    serviceName: createHirelyTranslator(locale)("common.appName"),
-  }
+    locale: lang,
+    serviceName: t("common.appName"),
+  })
 }
 
-export function getHealthStatus() {
-  return {
+export function getHealthStatus({ t }: PublicContext) {
+  return apiResponse.ok(t, "common.ok", {
     status: "ok",
     redisConfigured: redis !== null,
     redisStatus: redis?.status ?? "disabled",
-  }
+  })
 }

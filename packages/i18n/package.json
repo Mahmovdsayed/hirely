@@ -41,6 +41,10 @@
       "types": "./src/server/*.ts",
       "default": "./src/server/*.ts"
     },
+    "./email/auth-email": {
+      "types": "./src/email/auth-email.ts",
+      "default": "./src/email/auth-email.ts"
+    },
     "./messages/*": {
       "types": "./messages/*",
       "default": "./messages/*"

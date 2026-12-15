@@ -1,10 +1,7 @@
 {
   "extends": "@hirely/config/tsconfig/react-library.json",
   "compilerOptions": {
-    "types": ["bun"],
-    "paths": {
-      "@hirely/*": ["../*"]
-    }
+    "types": ["bun"]
   },
   "include": ["src"],
   "exclude": ["node_modules"]
