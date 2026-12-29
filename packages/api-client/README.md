@@ -44,7 +44,7 @@ export const client = createApiClient({
 
 | Option | Type | Default | Description |
 | --- | --- | --- | --- |
-| `baseUrl` | `string` | `NEXT_PUBLIC_API_URL` / `EXPO_PUBLIC_API_URL` / `API_URL` / `http://localhost:3000` | API origin URL |
+| `baseUrl` | `string` | `NEXT_PUBLIC_API_URL` / `EXPO_PUBLIC_API_URL` / `API_URL` / `http://localhost:8080` | API origin URL |
 | `basePath` | `string` | `NEXT_PUBLIC_API_BASE_PATH` / `EXPO_PUBLIC_API_BASE_PATH` / `/v2` | API base path prefix |
 | `credentials` | `RequestCredentials` | `"include"` | Fetch credentials mode |
 | `getLang` | `() => Locale \| undefined` | `undefined` | Supplies the `x-lang` header (`"en"` \| `"ar"`) when not passed per request |

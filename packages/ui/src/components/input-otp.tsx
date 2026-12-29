@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import * as OTPInputPrimitive from "@ui-sdk/react/otp-input"
-import { cn } from "@hirely/ui/lib/utils"
+import { cn } from "cn"
 import { MinusIcon } from "lucide-react"
 
 const REGEXP_ONLY_DIGITS = /^\d+$/
@@ -35,7 +35,7 @@ function InputOTPGroup({
   return (
     <OTPInputPrimitive.OTPInputGroup
       className={cn(
-        "flex items-center rounded-md has-aria-invalid:border-destructive has-aria-invalid:ring-2 has-aria-invalid:ring-destructive/20 dark:has-aria-invalid:ring-destructive/40",
+        "flex items-center rounded-2xl has-aria-invalid:border-destructive has-aria-invalid:ring-3 has-aria-invalid:ring-destructive/20 dark:has-aria-invalid:ring-destructive/40",
         className
       )}
       {...props}
@@ -50,7 +50,7 @@ function InputOTPSlot({
   return (
     <OTPInputPrimitive.OTPInputSlot
       className={cn(
-        "relative flex size-7 items-center justify-center border-y border-e border-input bg-input/20 text-xs/relaxed transition-all outline-none first:rounded-s-md first:border-s last:rounded-e-md aria-invalid:border-destructive data-[active=true]:z-10 data-[active=true]:border-ring data-[active=true]:ring-2 data-[active=true]:ring-ring/30 data-[active=true]:aria-invalid:border-destructive data-[active=true]:aria-invalid:ring-destructive/20 dark:bg-input/30 dark:data-[active=true]:aria-invalid:ring-destructive/40",
+        "relative flex size-8 items-center justify-center border-y border-e border-input bg-input/50 text-sm transition-[color,box-shadow] duration-200 outline-none first:rounded-s-2xl first:border-s last:rounded-e-2xl aria-invalid:border-destructive data-[active=true]:z-10 data-[active=true]:border-ring data-[active=true]:ring-3 data-[active=true]:ring-ring/30 data-[active=true]:aria-invalid:ring-destructive/20 dark:data-[active=true]:aria-invalid:ring-destructive/40",
         className
       )}
       render={(slotProps, state) => (

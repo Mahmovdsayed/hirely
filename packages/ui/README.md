@@ -37,26 +37,17 @@ export default nextConfig
 @source "../../../packages/ui/src";
 ```
 
-3. **Configure fonts via `next/font/google`** in your root `layout.tsx` (sets `--font-inter` used by `@hirely/ui/globals.css`, avoiding duplicate CSS font imports):
+3. **Set document direction** (`dir="rtl"` for `ar`, `dir="ltr"` for `en`) on `<html>`. UI SDK reads `dir` from the document—no `DirectionProvider` or `TooltipProvider` wrapper is required.
 
 ```tsx
-import { Inter } from "next/font/google"
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-})
-
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" dir="ltr" className={inter.variable}>
-      <body>{children}</body>
+    <html lang="en" dir="ltr">
+      <body className="font-sans">{children}</body>
     </html>
   )
 }
 ```
-
-4. **Set document direction** (`dir="rtl"` for `ar`, `dir="ltr"` for `en`) on `<html>`. UI SDK reads `dir` from the document—no `DirectionProvider` or `TooltipProvider` wrapper is required.
 
 ## UI SDK Composition Notes
 

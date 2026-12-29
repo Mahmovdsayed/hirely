@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import * as ResizablePrimitive from "@ui-sdk/react/resizable"
-import { cn } from "@hirely/ui/lib/utils"
+import { cn } from "cn"
 
 function ResizablePanelGroup({
   className,

@@ -8,12 +8,13 @@ import { passkey } from "@better-auth/passkey"
 import { redisStorage } from "@better-auth/redis-storage"
 import { bearer, captcha, deviceAuthorization, haveIBeenPwned, organization, username } from "better-auth/plugins"
 import redis from "@hirely/redis"
+import { withTranslatedErrors } from "../i18n/auth-i18n"
 
 if (env.NODE_ENV === "production" && !env.TURNSTILE_SECRET_KEY) {
   throw new Error("TURNSTILE_SECRET_KEY is required in production")
 }
 
-export const auth = betterAuth({
+const baseAuth = betterAuth({
   appName: "Hirely",
   baseURL: env.BETTER_AUTH_URL,
   basePath: `${env.API_BASE_PATH}/api/auth`,
@@ -22,7 +23,7 @@ export const auth = betterAuth({
     storage: "secondary-storage",
     enabled: true,
     max: 100,
-    windowMs: 60 * 1000,
+    window: 60, // seconds
   },
   emailVerification: {
     sendOnSignUp: true,
@@ -105,7 +106,7 @@ export const auth = betterAuth({
       domain: env.BETTER_AUTH_COOKIE_DOMAIN,
     },
   },
-  trustedOrigins: [env.BETTER_AUTH_URL],
+  trustedOrigins: Array.from(new Set([env.BETTER_AUTH_URL, "http://localhost:3000", "http://127.0.0.1:3000"])),
   plugins: [
     bearer(),
     passkey({
@@ -129,3 +130,5 @@ export const auth = betterAuth({
     }),
   ],
 })
+
+export const auth = withTranslatedErrors(baseAuth)

@@ -46,10 +46,10 @@ export const app = new Elysia({
   })
   .use(
     cors({
-      origin: ["*"],
-      methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+      origin: Array.from(new Set([env.BETTER_AUTH_URL, "http://localhost:3000", "http://127.0.0.1:3000"])),
+      methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
       credentials: true,
-      allowedHeaders: ["Content-Type", "Authorization"],
+      allowedHeaders: ["Content-Type", "Authorization", "x-lang", "lang"],
     })
   )
   .use(

@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import * as DrawerPrimitive from "@ui-sdk/react/drawer"
-import { cn } from "@hirely/ui/lib/utils"
+import { cn } from "cn"
 
 type SwipeDirection = "up" | "down" | "left" | "right"
 
@@ -15,6 +15,7 @@ type DrawerContextProps = {
 
 const DrawerContext = React.createContext<DrawerContextProps | null>(null)
 
+// UI SDK names the edge a drawer comes from, not the way it swipes out.
 const SIDES = {
   down: "bottom",
   up: "top",
@@ -79,7 +80,7 @@ function DrawerOverlay({
   return (
     <DrawerPrimitive.DrawerBackdrop
       className={cn(
-        "fixed inset-0 bg-black/80 select-none supports-backdrop-filter:backdrop-blur-xs",
+        "fixed inset-0 bg-black/30 select-none supports-backdrop-filter:backdrop-blur-sm",
         className
       )}
       {...props}
@@ -95,7 +96,7 @@ function DrawerSwipeHandle({
     <DrawerPrimitive.DrawerHandle
       aria-label="Resize"
       className={cn(
-        "relative z-10 flex shrink-0 cursor-grab group-data-[swipe-axis=x]/drawer-popup:h-full group-data-[swipe-axis=x]/drawer-popup:w-3 group-data-[swipe-axis=x]/drawer-popup:items-center group-data-[swipe-axis=y]/drawer-popup:h-3 group-data-[swipe-axis=y]/drawer-popup:w-full group-data-[swipe-axis=y]/drawer-popup:justify-center group-data-[swipe-direction=down]/drawer-popup:items-end group-data-[swipe-direction=left]/drawer-popup:order-last group-data-[swipe-direction=left]/drawer-popup:justify-start group-data-[swipe-direction=right]/drawer-popup:justify-end group-data-[swipe-direction=up]/drawer-popup:order-last group-data-[swipe-direction=up]/drawer-popup:items-start after:block after:shrink-0 after:rounded-full after:bg-muted group-data-[swipe-axis=x]/drawer-popup:after:h-12 group-data-[swipe-axis=x]/drawer-popup:after:w-1 group-data-[swipe-axis=y]/drawer-popup:after:h-1 group-data-[swipe-axis=y]/drawer-popup:after:w-12 active:cursor-grabbing",
+        "relative z-10 flex shrink-0 cursor-grab group-data-[swipe-axis=x]/drawer-popup:h-full group-data-[swipe-axis=x]/drawer-popup:w-3 group-data-[swipe-axis=x]/drawer-popup:items-center group-data-[swipe-axis=y]/drawer-popup:h-3 group-data-[swipe-axis=y]/drawer-popup:w-full group-data-[swipe-axis=y]/drawer-popup:justify-center group-data-[swipe-direction=down]/drawer-popup:items-end group-data-[swipe-direction=left]/drawer-popup:order-last group-data-[swipe-direction=left]/drawer-popup:justify-start group-data-[swipe-direction=right]/drawer-popup:justify-end group-data-[swipe-direction=up]/drawer-popup:order-last group-data-[swipe-direction=up]/drawer-popup:items-start after:block after:shrink-0 after:rounded-full after:bg-muted group-data-[swipe-axis=x]/drawer-popup:after:h-[100px] group-data-[swipe-axis=x]/drawer-popup:after:w-1.5 group-data-[swipe-axis=y]/drawer-popup:after:h-1.5 group-data-[swipe-axis=y]/drawer-popup:after:w-[100px] active:cursor-grabbing",
         className
       )}
       {...props}
@@ -125,7 +126,7 @@ function DrawerContent({
         data-swipe-direction={swipeDirection}
         data-snap-points={hasSnapPoints ? "" : undefined}
         className={cn(
-          "group/drawer-popup flex max-h-(--drawer-content-max-height,none) min-h-0 flex-col rounded-xl border border-popover bg-popover text-xs/relaxed text-popover-foreground outline-none [--drawer-bleed-background:transparent] [--drawer-inset:--spacing(2)] data-nested-open:overflow-hidden data-nested-open:brightness-95 data-[swipe-axis=x]:h-full data-[swipe-axis=x]:w-3/4 data-[swipe-axis=x]:flex-row data-[swipe-axis=y]:w-full data-[swipe-axis=y]:[--drawer-content-max-height:calc(100dvh-6rem)] data-[swipe-axis=x]:sm:max-w-sm dark:border-border",
+          "group/drawer-popup flex max-h-(--drawer-content-max-height,none) min-h-0 flex-col rounded-[min(var(--radius-4xl),24px)] border border-popover bg-popover text-sm text-popover-foreground shadow-xl outline-none [--drawer-bleed-background:transparent] [--drawer-inset:--spacing(2)] [--drawer-stacked-shadow:0_-20px_25px_-5px_rgb(0_0_0/0.1),0_-8px_10px_-6px_rgb(0_0_0/0.1)] data-nested-open:overflow-hidden data-nested-open:brightness-95 data-[swipe-axis=x]:h-full data-[swipe-axis=x]:w-3/4 data-[swipe-axis=x]:flex-row data-[swipe-axis=y]:w-full data-[swipe-axis=y]:[--drawer-content-max-height:calc(100dvh-6rem)] data-[swipe-direction=down]:data-nested-drawer-open:shadow-(--drawer-stacked-shadow) data-[swipe-axis=x]:sm:max-w-sm dark:border-border",
           className
         )}
         {...props}
@@ -147,7 +148,7 @@ function DrawerHeader({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="drawer-header"
       className={cn(
-        "flex shrink-0 flex-col gap-1 p-4 pb-0 group-data-[swipe-axis=y]/drawer-popup:text-center md:text-start",
+        "flex shrink-0 flex-col gap-0.5 p-4 pb-0 group-data-[swipe-axis=y]/drawer-popup:text-center md:gap-1.5 md:text-start",
         className
       )}
       {...props}
@@ -172,7 +173,7 @@ function DrawerTitle({
   return (
     <DrawerPrimitive.DrawerTitle
       className={cn(
-        "text-sm font-medium text-foreground",
+        "font-heading text-base font-medium text-foreground",
         className
       )}
       {...props}
@@ -186,10 +187,7 @@ function DrawerDescription({
 }: React.ComponentProps<typeof DrawerPrimitive.DrawerDescription>) {
   return (
     <DrawerPrimitive.DrawerDescription
-      className={cn(
-        "text-xs/relaxed text-balance text-muted-foreground",
-        className
-      )}
+      className={cn("text-sm text-balance text-muted-foreground", className)}
       {...props}
     />
   )

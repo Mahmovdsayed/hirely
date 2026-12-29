@@ -11,7 +11,7 @@ const optionalString = z.preprocess((value: unknown) => (value === "" ? undefine
 
 const envSchema = z.object({
   NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
-  PORT: z.coerce.number().int().min(1).max(65_535).default(3000),
+  PORT: z.coerce.number().int().min(1).max(65_535).default(8080),
   API_BASE_PATH: z
     .string()
     .regex(/^\/[a-zA-Z0-9/_-]*$/)
@@ -19,7 +19,7 @@ const envSchema = z.object({
     .default("/v2"),
   DATABASE_URL: optionalUrl,
   REDIS_URL: optionalUrl,
-  BETTER_AUTH_URL: z.url().default("http://localhost:3000"),
+  BETTER_AUTH_URL: z.url().default("http://localhost:8080"),
   BETTER_AUTH_SECRET: optionalSecret,
   TURNSTILE_SECRET_KEY: optionalSecret,
   TRUST_PROXY: z.stringbool().default(false),

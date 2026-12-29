@@ -121,7 +121,13 @@ function createRateLimitResponse(
 ): Response {
   const retryAfter = Math.max(1, Math.ceil(values.ttlMs / 1000))
   const url = new URL(context.request.url)
-  const locale = resolveServerLocale(url.searchParams.get("lang"), context.request.headers.get("x-lang"), context.request.headers.get("accept-language"))
+  const requestHeaders = context.request.headers
+  const cookieLocale = requestHeaders.get("cookie")?.match(/(?:^|;\s*)hirely_locale=([^;]+)/)?.[1]
+  const locale = resolveServerLocale(
+    url.searchParams.get("lang"),
+    requestHeaders.get("x-lang") ?? requestHeaders.get("lang") ?? cookieLocale ?? null,
+    requestHeaders.get("accept-language")
+  )
   const message = values.message ?? createHirelyTranslator(locale)("common.rateLimitExceeded")
   const headers = new Headers({ "Content-Type": "application/json; charset=UTF-8" })
 

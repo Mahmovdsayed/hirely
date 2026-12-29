@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { Separator as SeparatorPrimitive } from "@ui-sdk/react/separator"
-import { cn } from "@hirely/ui/lib/utils"
+import { cn } from "cn"
 
 function Separator({
   className,

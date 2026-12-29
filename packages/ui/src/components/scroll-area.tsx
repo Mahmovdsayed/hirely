@@ -8,7 +8,7 @@ import {
   ScrollAreaThumb,
   ScrollAreaViewport,
 } from "@ui-sdk/react/scroll-area"
-import { cn } from "@hirely/ui/lib/utils"
+import { cn } from "cn"
 
 function ScrollArea({
   className,

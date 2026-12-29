@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import * as CarouselPrimitive from "@ui-sdk/react/carousel"
-import { cn } from "@hirely/ui/lib/utils"
+import { cn } from "cn"
 
 import { Button } from "@hirely/ui/components/button"
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react"
@@ -17,6 +17,8 @@ const CarouselLayoutContext = React.createContext<CarouselLayout>({
   align: "start",
 })
 
+// UI SDK snaps each slide's own box, padding included, so the gutter goes on
+// the side away from the edge a slide snaps to. [content, item] classes.
 const carouselGutters = {
   horizontal: {
     start: ["-me-4", "pe-4"],
@@ -104,7 +106,7 @@ function CarouselPrevious({
     <CarouselPrimitive.CarouselPrevious
       render={<Button variant={variant} size={size} />}
       className={cn(
-        "absolute touch-manipulation rounded-full data-disabled:pointer-events-none data-disabled:opacity-50",
+        "absolute touch-manipulation rounded-2xl data-disabled:pointer-events-none data-disabled:opacity-50",
         orientation === "horizontal"
           ? "inset-y-0 -start-12 my-auto"
           : "-top-12 start-1/2 -translate-x-1/2 rtl:translate-x-1/2 rotate-90",
@@ -131,7 +133,7 @@ function CarouselNext({
     <CarouselPrimitive.CarouselNext
       render={<Button variant={variant} size={size} />}
       className={cn(
-        "absolute touch-manipulation rounded-full data-disabled:pointer-events-none data-disabled:opacity-50",
+        "absolute touch-manipulation rounded-2xl data-disabled:pointer-events-none data-disabled:opacity-50",
         orientation === "horizontal"
           ? "inset-y-0 -end-12 my-auto"
           : "-bottom-12 start-1/2 -translate-x-1/2 rtl:translate-x-1/2 rotate-90",
